@@ -1,0 +1,32 @@
+---
+description: How to search the AVDEB catalog and price an order through the AVDEB MCP server
+alwaysApply: false
+---
+
+# AVDEB store through MCP
+
+Six read-only tools, no API key. Nothing here places an order, reserves stock or charges a card.
+
+- `search_products` takes `query` (2–200 chars) and `limit` (1–20). Each result has a `handle`, price range, stock and the product page URL.
+- `list_categories` returns every category `slug`; `browse_category` takes `slug`, `page` and `page_size`.
+- `get_product` returns options, variants with prices and stock, personalization fields with their limits, FAQs and return eligibility.
+- `get_store_info` returns shipping options, the free-shipping threshold, same-day cutoff, transit time, current offers and return rules.
+- `quote_order` prices a basket of up to 20 items.
+
+## Handles, not titles
+
+Every product call keys on `handle`. Take it from a search or category result; never build one from a title.
+
+## Quote after reading the product
+
+Call `get_product` before `quote_order`. Each item needs either a `variant_id` or an `options` object whose keys and values match the option titles exactly (for example `{"Size": "3\" x 3\""}`). Personalization goes in `personalization`, keyed by the field `key`, not its label, and must respect `required` and `maxLength`. A quote that fails validation names the problem; fix the input rather than guessing a price.
+
+Products designed in the on-site builder can't be quoted. The error gives the product URL to send the shopper to.
+
+## Totals
+
+`quote_order` applies the automatic multi-buy offer or a coupon, whichever is larger (they don't stack), and returns every shipping option with the total **before sales tax**. Say that tax is added at checkout. Shipping is US only.
+
+## Ordering
+
+The shopper orders on avdeb.com: open the product page, pick the variant, fill personalization, add to cart, check out at https://avdeb.com/cart (guest checkout, Stripe). Give them the product URLs from the results.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "avdeb-store-mcp",
+  "version": "1.0.0",
+  "description": "AVDEB store MCP server: search custom stickers, vinyl decals, name badges, NFC keychains, 3D printed goods and personalized gifts, read product options and personalization fields, and get exact US order quotes with shipping, multi-buy discounts and delivery dates. Remote, read-only, no API key.",
+  "author": {
+    "name": "AVDEB",
+    "url": "https://avdeb.com"
+  },
+  "homepage": "https://avdeb.com/developers/mcp/",
+  "repository": "https://github.com/Avdebcom/avdeb-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ecommerce",
+    "shopping",
+    "stickers",
+    "decals",
+    "name-badges",
+    "personalized-gifts",
+    "avdeb"
+  ],
+  "logo": "https://avdeb.com/android-chrome-192x192.png"
+}
